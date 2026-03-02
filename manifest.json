@@ -1,0 +1,35 @@
+
+{
+  "name": "Binance Realtime Kline Chart",
+  "version": "1.0.0",
+  "description": "Fetch realtime crypto K-line data from Binance and generate a candlestick PNG chart.",
+  "author": "You",
+  "icon": "📈",
+  "type": "python",
+  "tools": [
+    {
+      "name": "get_kline_chart",
+      "description": "Fetch Binance K-line and return candlestick chart PNG (base64).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Trading pair, e.g. BTCUSDT"
+          },
+          "interval": {
+            "type": "string",
+            "description": "Kline interval",
+            "enum": ["1m", "5m", "15m", "1h", "4h", "1d"]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many candles to fetch",
+            "default": 100
+          }
+        },
+        "required": ["symbol", "interval"]
+      }
+    }
+  ]
+}
